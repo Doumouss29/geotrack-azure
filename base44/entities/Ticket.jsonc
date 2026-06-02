@@ -1,0 +1,183 @@
+{
+  "name": "Ticket",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "description": "Identifiant unique GT-CODE-ANNEE-NUM"
+    },
+    "title": {
+      "type": "string",
+      "description": "Titre du ticket"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "anomalie",
+        "evolution",
+        "question",
+        "demande_info"
+      ],
+      "description": "Type de ticket"
+    },
+    "category": {
+      "type": "string",
+      "description": "Cat\u00e9gorie du ticket"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "critique",
+        "haute",
+        "normale",
+        "basse"
+      ],
+      "default": "normale"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ouvert",
+        "en_cours",
+        "en_attente",
+        "resolu",
+        "cloture",
+        "suspendu",
+        "abandonne"
+      ],
+      "default": "ouvert"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description d\u00e9taill\u00e9e (HTML)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "ID de l'entreprise"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nom de l'entreprise"
+    },
+    "company_code": {
+      "type": "string",
+      "description": "Code de l'entreprise"
+    },
+    "author_email": {
+      "type": "string",
+      "description": "Email de l'auteur"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Nom de l'auteur"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email de la personne assign\u00e9e"
+    },
+    "assigned_name": {
+      "type": "string",
+      "description": "Nom de la personne assign\u00e9e"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version logicielle concern\u00e9e"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "production",
+        "recette",
+        "developpement"
+      ],
+      "description": "Environnement"
+    },
+    "url_path": {
+      "type": "string",
+      "description": "URL ou chemin concern\u00e9"
+    },
+    "steps_to_reproduce": {
+      "type": "string",
+      "description": "\u00c9tapes pour reproduire"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uploaded_by": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Pi\u00e8ces jointes"
+    },
+    "status_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_status": {
+            "type": "string"
+          },
+          "to_status": {
+            "type": "string"
+          },
+          "changed_by": {
+            "type": "string"
+          },
+          "changed_by_name": {
+            "type": "string"
+          },
+          "changed_at": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Historique des changements de statut"
+    },
+    "suspend_reason": {
+      "type": "string",
+      "description": "Raison de suspension"
+    },
+    "resume_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de reprise pr\u00e9vue"
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Derni\u00e8re activit\u00e9"
+    },
+    "comment_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "priority",
+    "description",
+    "company_id"
+  ]
+}

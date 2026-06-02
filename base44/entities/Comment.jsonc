@@ -1,0 +1,68 @@
+{
+  "name": "Comment",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "description": "ID du ticket"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "description": "Contenu du message (markdown)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "user",
+        "system",
+        "alert"
+      ],
+      "default": "user"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "is_edited": {
+      "type": "boolean",
+      "default": false
+    },
+    "edited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emails des utilisateurs mentionn\u00e9s"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "content"
+  ]
+}

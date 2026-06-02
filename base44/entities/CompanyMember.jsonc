@@ -1,0 +1,45 @@
+{
+  "name": "CompanyMember",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "ID de l'entreprise"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nom de l'entreprise"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Nom complet"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "T\u00e9l\u00e9phone"
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "Chef de projet",
+        "SIFOR",
+        "CET"
+      ],
+      "description": "Profil du membre"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "company_id",
+    "full_name",
+    "email",
+    "profile"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email du destinataire"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "new_comment",
+        "status_change",
+        "assignment",
+        "mention"
+      ],
+      "description": "Type de notification"
+    },
+    "title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "ticket_id": {
+      "type": "string"
+    },
+    "ticket_display_id": {
+      "type": "string"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "actor_name": {
+      "type": "string",
+      "description": "Nom de la personne qui a d\u00e9clench\u00e9 la notification"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "title",
+    "message"
+  ]
+}

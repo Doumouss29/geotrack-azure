@@ -1,0 +1,48 @@
+{
+  "name": "Company",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nom de l'entreprise"
+    },
+    "code": {
+      "type": "string",
+      "description": "Code court unique (ex: GEOMAP)"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL du logo"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description de l'entreprise"
+    },
+    "referent_name": {
+      "type": "string",
+      "description": "Nom du r\u00e9f\u00e9rent principal"
+    },
+    "referent_email": {
+      "type": "string",
+      "description": "Email du r\u00e9f\u00e9rent principal"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspendue",
+        "archivee"
+      ],
+      "default": "active"
+    },
+    "ticket_counter": {
+      "type": "number",
+      "default": 0,
+      "description": "Compteur s\u00e9quentiel de tickets"
+    }
+  },
+  "required": [
+    "name",
+    "code"
+  ]
+}

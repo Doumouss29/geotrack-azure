@@ -1,0 +1,57 @@
+{
+  "name": "PendingUser",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email de l'utilisateur invit\u00e9"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Pr\u00e9nom"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Nom de famille"
+    },
+    "type": {
+      "type": "string",
+      "description": "Profil / r\u00f4le invit\u00e9"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "ID de l'entreprise"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nom de l'entreprise"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "en_attente",
+        "valide",
+        "refuse"
+      ],
+      "default": "en_attente",
+      "description": "Statut de l'invitation"
+    },
+    "invited_by": {
+      "type": "string",
+      "description": "Email de l'invitant"
+    },
+    "validated_by": {
+      "type": "string",
+      "description": "Email du validateur"
+    },
+    "validated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "email",
+    "type",
+    "status"
+  ]
+}

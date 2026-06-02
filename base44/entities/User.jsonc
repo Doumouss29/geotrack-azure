@@ -1,0 +1,45 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "super_admin",
+        "admin_entreprise",
+        "utilisateur"
+      ],
+      "default": "utilisateur",
+      "description": "R\u00f4le de l'utilisateur"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "ID de l'entreprise de rattachement"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "URL de l'avatar"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "actif",
+        "inactif"
+      ],
+      "default": "actif"
+    },
+    "last_login": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Pr\u00e9nom"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Nom de famille"
+    }
+  },
+  "required": []
+}
